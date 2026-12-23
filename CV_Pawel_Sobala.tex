@@ -1,0 +1,163 @@
+% =====================================================================
+%  CV – Paweł Sobala
+%  Kompilacja: pdflatex (Overleaf: Menu -> Compiler -> pdfLaTeX)
+%  Wgraj obok plik zdjecie.jpg. CV bez zdjęcia: zamień \phototrue na \photofalse
+% =====================================================================
+\documentclass[10pt,a4paper]{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+  \usepackage[scaled=0.95]{helvet}
+\else
+  \usepackage{fontspec}
+  \setsansfont{texgyreheros}[Extension=.otf, Scale=0.95,
+    UprightFont=*-regular, BoldFont=*-bold,
+    ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\fi
+\usepackage[polish]{babel}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{microtype}
+\usepackage[a4paper,top=1.0cm,bottom=0.9cm,left=1.5cm,right=1.5cm]{geometry}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{fontawesome5}
+\usepackage[hidelinks]{hyperref}
+
+\newif\ifphoto
+\phototrue   % \photofalse = CV bez zdjęcia
+
+% --- Kolory -----------------------------------------------------------
+\definecolor{accent}{HTML}{1B3A8C}
+\definecolor{muted}{HTML}{5A5F6B}
+
+% --- Ustawienia ogólne ------------------------------------------------
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlist[itemize]{leftmargin=1.1em,itemsep=0.8pt,topsep=1.5pt,parsep=0pt,label={\color{accent}\textbullet}}
+
+% --- Nagłówki sekcji --------------------------------------------------
+\titleformat{\section}
+  {\large\bfseries\color{accent}}{}{0pt}{\MakeUppercase}[\vspace{-6pt}{\color{accent}\rule{\linewidth}{0.8pt}}]
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+
+% --- Makra ------------------------------------------------------------
+% \job{Stanowisko}{Firma}{Daty}{Lokalizacja / forma}
+\newcommand{\job}[4]{%
+  \textbf{#1}\hfill{\color{muted}\small #3}\\
+  {\color{accent}#2}\hfill{\color{muted}\small\itshape #4}\par\vspace{1pt}}
+% \shortjob{Stanowisko}{Firma}{Daty}{Opis}
+\newcommand{\shortjob}[4]{%
+  \textbf{#1} {\color{muted}\textbar} {\color{accent}#2} {\color{muted}\small -- #4}\hfill{\color{muted}\small #3}\par\vspace{2pt}}
+\newcommand{\skillrow}[2]{\textbf{#1} & #2 \\[1.5pt]}
+
+% =====================================================================
+\begin{document}
+
+% --- Nagłówek ---------------------------------------------------------
+\ifphoto
+\begin{minipage}[c]{2.7cm}
+  \begin{tikzpicture}
+    \clip (0,0) circle (1.3cm);
+    \node at (0,0) {\includegraphics[width=2.75cm]{zdjecie.jpg}};
+  \end{tikzpicture}
+\end{minipage}\hspace{0.5cm}%
+\begin{minipage}[c]{\dimexpr\linewidth-3.2cm\relax}
+\else
+\begin{minipage}[c]{\linewidth}
+\fi
+  {\fontsize{24}{28}\selectfont\bfseries Paweł Sobala}\\[3pt]
+  {\large\color{accent} Data Analyst \textbar{} CRM \& Data Specialist}\\[1pt]
+  {\color{muted} SQL $\cdot$ Python $\cdot$ TypeScript $\cdot$ AI}\\[5pt]
+  \small
+  \faMapMarker*\ Poznań \quad
+  \faEnvelope[regular]\ \href{mailto:paw.sobala@gmail.com}{paw.sobala@gmail.com}\\[2pt]
+  \faLinkedin\ \href{https://www.linkedin.com/in/pawe%C5%82-sobala-8967b822a/}{LinkedIn: Paweł Sobala} \quad
+  \faGithub\ \href{https://github.com/pawsobala}{github.com/pawsobala}
+\end{minipage}
+
+% --- Profil -----------------------------------------------------------
+\section{Profil}
+Analityk danych z tytułem magistra Informatyki i Ekonometrii (UEP) i ponad 2-letnim
+doświadczeniem w analizie danych sprzedażowych i marketingowych. Na co dzień piszę zapytania
+w \textbf{SQL (PostgreSQL)}, automatyzuję procesy w \textbf{Pythonie} i używam
+\textbf{narzędzi AI} do szybszego przygotowywania analiz i raportów. W pracy magisterskiej
+modelowałem i prognozowałem przychody \textbf{klubów PKO BP Ekstraklasy} (regresja liniowa, ARIMA).
+Samodzielnie przechodzę od surowych danych do wniosków zrozumiałych dla nietechnicznych odbiorców. Prywatnie od ponad 20 lat \textbf{kibicuję Lechowi Poznań}.
+
+% --- Doświadczenie ----------------------------------------------------
+\section{Doświadczenie zawodowe}
+
+\job{CRM \& Data Specialist}{SmartLunch}{02.2026 -- obecnie}{Poznań, praca hybrydowa}
+\begin{itemize}
+  \item Tworzę w \textbf{Pythonie} automatyzacje i przepływy pracy w \textbf{HubSpot CRM},
+        eliminując ręczne zadania zespołów sprzedaży i marketingu.
+  \item Przygotowuję raporty sprzedażowe i marketingowe na podstawie zapytań
+        \textbf{SQL} do bazy \textbf{PostgreSQL}.
+  \item Używam \textbf{narzędzi AI} do przyspieszenia analiz, przygotowania raportów
+        i tworzenia nowych rozwiązań analitycznych.
+  \item Dbam o jakość i przepływ danych w CRM; przekładam analizy na rekomendacje dla zespołów.
+\end{itemize}
+\vspace{3pt}
+
+\job{Junior Sales \& Marketing Data Analyst}{SmartLunch}{12.2024 -- 02.2026}{Poznań, praca hybrydowa}
+\begin{itemize}
+  \item Analizowałem dane sprzedażowe i marketingowe, przygotowując cykliczne raporty i zestawienia KPI.
+  \item Pisałem zapytania SQL (PostgreSQL), czyściłem dane i rozwijałem przepływy danych w CRM.
+\end{itemize}
+\vspace{3pt}
+
+\shortjob{Sales Development}{DST Sales}{05.2024 -- 12.2024}{pozyskiwanie i kwalifikacja leadów B2B, praca z CRM}
+\shortjob{Junior Sales Development Representative}{Lunching}{05.2023 -- 05.2024}{research rynku, segmentacja bazy klientów}
+\shortjob{Junior Business Prospecting Specialist}{SIMA Consulting}{04.2022 -- 04.2023}{badania rynku, analiza danych}
+% --- Wykształcenie ----------------------------------------------------
+\section{Wykształcenie}
+
+\job{Magister, Informatyka i Ekonometria}{Uniwersytet Ekonomiczny w Poznaniu}{10.2023 -- 10.2025}{}
+\textbf{Praca magisterska:} \emph{Analiza finansowa klubów w polskiej Ekstraklasie}
+\begin{itemize}
+  \item Modele \textbf{regresji liniowej} i \textbf{ARIMA} do analizy przychodów klubów PKO BP Ekstraklasy.
+  \item Identyfikacja czynników wpływających na wyniki finansowe, prognozy na kolejne sezony i wnioski
+        wspierające zarządzanie klubem: finanse oraz budowanie społeczności kibiców.
+\end{itemize}
+\vspace{3pt}
+
+\job{Licencjat, Informatyka i Ekonometria}{Uniwersytet Ekonomiczny w Poznaniu}{2020 -- 2023}{}
+\textbf{Praca licencjacka:} \emph{Wpływ wojny na Ukrainie na rynek pracy w Polsce}
+{\color{muted}(model regresji liniowej)}
+
+% --- Projekty ---------------------------------------------------------
+\section{Projekty}
+\textbf{Finanse: aplikacja do zarządzania finansami osobistymi}\hfill{\small\color{muted}\href{https://github.com/pawsobala}{GitHub, kod na prośbę}}\\
+{\small\color{accent}TypeScript, Next.js, SQL (SQLite), Python, PowerShell, Vitest, Recharts}
+\begin{itemize}
+  \item Lokalna aplikacja webowa: transakcje, budżet, kredyty, inwestycje i plan oszczędzania z pulpitem i wykresami.
+  \item Import danych: parsery CSV/XLSX z kontrolą sum i duplikatów; integracje z API (NBP, Alpha Vantage, Enable Banking).
+  \item Logika finansowa pokryta testami (XIRR, FIFO, harmonogramy kredytów); baza na czystym SQL, bez ORM.
+\end{itemize}
+
+% --- Umiejętności -----------------------------------------------------
+\section{Umiejętności}
+\begin{tabularx}{\linewidth}{@{}p{2.9cm}X@{}}
+  \skillrow{Języki i bazy}{SQL (PostgreSQL, SQLite), Python, TypeScript, PowerShell}
+  \skillrow{Analiza danych}{regresja, ARIMA, prognozowanie szeregów, ekonometria, czyszczenie danych, raporty KPI}
+  \skillrow{Automatyzacja}{HubSpot (workflows, automatyzacje w Pythonie), przepływy danych, integracje z API}
+  \skillrow{AI i narzędzia}{narzędzia AI (LLM) w analizie, raportowaniu i programowaniu; Git, Next.js, Vitest, \LaTeX}
+  \skillrow{Języki obce}{polski (ojczysty), angielski (B2)}
+\end{tabularx}
+
+% --- Klauzula RODO ----------------------------------------------------
+\vfill
+{\scriptsize\color{muted}
+Wyrażam zgodę na przetwarzanie moich danych osobowych przez KKS Lech Poznań S.A.
+dla potrzeb niezbędnych do realizacji procesu rekrutacji zgodnie z Rozporządzeniem
+Parlamentu Europejskiego i Rady (UE) 2016/679 z dnia 27 kwietnia 2016 r. (RODO).\par}
+
+\end{document}
